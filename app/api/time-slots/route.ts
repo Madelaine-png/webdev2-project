@@ -5,6 +5,7 @@
  */
 
 import { requestClient } from "@/lib/supabase";
+import { requireAdmin } from "@/lib/auth";
 import { NextResponse } from "next/server";
 
 // GET - Retrieve available time slots
@@ -30,7 +31,9 @@ export async function GET(request: Request) {
 // POST - Add a time slot
 export async function POST(request: Request) {
     try {
-        const supabase = requestClient(request);
+        const admin = await requireAdmin(request);
+        if (!admin.authorized) return admin.response;
+        const supabase = admin.supabase;
         const { date, time } = await request.json();
 
         if (!date || !time) {
@@ -69,7 +72,9 @@ export async function POST(request: Request) {
 // PUT - Update a time slot
 export async function PUT(request: Request) {
     try {
-        const supabase = requestClient(request);
+        const admin = await requireAdmin(request);
+        if (!admin.authorized) return admin.response;
+        const supabase = admin.supabase;
         const { id, date, time, is_available } = await request.json();
 
         if (!id || (!date && !time && is_available === undefined)) {
@@ -115,7 +120,9 @@ export async function PUT(request: Request) {
 // DELETE - Delete a time slot
 export async function DELETE(request: Request) {
     try {
-        const supabase = requestClient(request);
+        const admin = await requireAdmin(request);
+        if (!admin.authorized) return admin.response;
+        const supabase = admin.supabase;
         const { id } = await request.json();
 
         if (!id) {
@@ -150,3 +157,4 @@ export async function DELETE(request: Request) {
         );
     }
 }
+
