@@ -5,6 +5,7 @@
  */
 
 import { requestClient } from "@/lib/supabase";
+import { requireAdmin } from "@/lib/auth";
 import { NextResponse } from "next/server";
 
 // GET - Retrieve active services
@@ -30,7 +31,9 @@ export async function GET(request: Request) {
 // POST - Add a service
 export async function POST(request: Request) {
     try {
-        const supabase = requestClient(request);
+        const admin = await requireAdmin(request);
+        if (!admin.authorized) return admin.response;
+        const supabase = admin.supabase;
         const {
             name,
             description,
@@ -83,7 +86,9 @@ export async function POST(request: Request) {
 // PUT - Update a service
 export async function PUT(request: Request) {
     try {
-        const supabase = requestClient(request);
+        const admin = await requireAdmin(request);
+        if (!admin.authorized) return admin.response;
+        const supabase = admin.supabase;
         const {
             id,
             name,
@@ -166,7 +171,9 @@ export async function PUT(request: Request) {
 // DELETE - Delete a service
 export async function DELETE(request: Request) {
     try {
-        const supabase = requestClient(request);
+        const admin = await requireAdmin(request);
+        if (!admin.authorized) return admin.response;
+        const supabase = admin.supabase;
         const { id } = await request.json();
 
         if (!id) {
@@ -202,3 +209,4 @@ export async function DELETE(request: Request) {
         );
     }
 }
+
