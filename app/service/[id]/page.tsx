@@ -28,15 +28,6 @@ const BookingPage = () => {
           Book Your Service
         </h1>
       </div>
-      {/* <div className="mx-5">
-        <h2 className="my-1 text-sm text-gray-500">
-          Choose Your Date
-        </h2>
-        <input type="date"
-          value={query}
-          onChange={handleQueryChange}
-          className="w-40 rounded-lg border p-2 text-gray-700"/>
-      </div> */}
       <div className=" mx-5 grid grid-cols-1 grid-rows-1 sm:grid-cols-5 lg:grid-cols-9 gap-6 mt-10">
           {timeSlots.map((slot) => (
             <TimeSlot
