@@ -1,5 +1,5 @@
 /**
- * Author: [Your Name]
+ * Author: [Sarah Sheraz]
  * Date: December 8, 2026
  * Connects the application to Supabase.
  * Reads database connection information.
